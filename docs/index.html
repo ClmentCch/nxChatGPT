@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0f14">
+  <meta name="description" content="Convertit un fichier NRO de homebrew Nintendo Switch en fichier NSP, directement sur le téléphone.">
+  <title>NRO → NSP · Convertisseur pour Nintendo Switch</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="hero">
+      <h1>NRO <span aria-hidden="true">→</span> NSP</h1>
+      <p class="sub">Transforme un homebrew <code>.nro</code> en fichier <code>.nsp</code> installable, directement sur ton téléphone. Tout se passe sur ton appareil : aucun fichier n'est envoyé sur Internet.</p>
+    </header>
+
+    <ol class="steps">
+      <li class="card">
+        <div class="step-head"><span class="num" aria-hidden="true">1</span><h2>Choisis le fichier prod.keys</h2></div>
+        <p class="hint">Le fichier <code>prod.keys</code> de ta console, obtenu avec Lockpick_RCM. Il doit contenir <code>header_key</code> et <code>key_area_key_application_00</code>.</p>
+        <button type="button" class="btn" id="btnKeys">Choisir prod.keys</button>
+        <input type="file" id="inputKeys" class="visually-hidden" aria-label="Choisir le fichier prod.keys">
+        <p class="picked" id="keysPicked">Aucun fichier choisi</p>
+      </li>
+
+      <li class="card">
+        <div class="step-head"><span class="num" aria-hidden="true">2</span><h2>Choisis le fichier NRO</h2></div>
+        <p class="hint">Le homebrew à convertir, au format <code>.nro</code>.</p>
+        <button type="button" class="btn" id="btnNro">Choisir le fichier .nro</button>
+        <input type="file" id="inputNro" class="visually-hidden" aria-label="Choisir le fichier NRO">
+        <p class="picked" id="nroPicked">Aucun fichier choisi</p>
+      </li>
+
+      <li class="card">
+        <div class="step-head"><span class="num" aria-hidden="true">3</span><h2>Convertir</h2></div>
+        <p class="hint">Le NRO est placé dans le NSP. L'identifiant du titre et le nom affiché sont calculés depuis le fichier NRO.</p>
+        <button type="button" class="btn btn-primary" id="btnConvert" disabled>Convertir</button>
+        <div class="progress" id="progress" hidden>
+          <div class="bar" id="bar"></div>
+        </div>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+        <p class="error" id="error" role="alert" hidden></p>
+      </li>
+    </ol>
+
+    <section class="card result" id="result" hidden>
+      <h2>Ton fichier NSP est prêt</h2>
+      <p class="hint" id="resultInfo"></p>
+      <a class="btn btn-download" id="btnDownload" href="#" download>Télécharger le NSP</a>
+    </section>
+
+    <section class="card info">
+      <h2>Bon à savoir</h2>
+      <ul>
+        <li>Le NSP produit n'est pas signé par Nintendo : il s'installe sur une console avec CFW et sigpatches (Tinfoil, Awoo Installer, Goldleaf…).</li>
+        <li>Le NSP contient un petit chargeur et le NRO dans sa mémoire interne : il n'a pas besoin du fichier NRO sur la carte SD.</li>
+        <li>Les clés et le NRO restent dans ton navigateur. Rien n'est envoyé sur un serveur.</li>
+        <li>Ce site n'utilise aucune clé API et aucune connexion réseau.</li>
+      </ul>
+    </section>
+
+    <footer>Site statique · GitHub Pages</footer>
+  </main>
+
+  <script src="converter.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

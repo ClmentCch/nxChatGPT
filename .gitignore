@@ -15,3 +15,7 @@ tests/*.exe
 dist/
 hacbrewpack_*/
 .nsp-work/
+
+# Ressources binaires du convertisseur web
+!docs/assets/hbl.nso
+!docs/assets/hbl.npdm
