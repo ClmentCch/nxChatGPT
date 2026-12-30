@@ -72,7 +72,7 @@ jobs:
         run: |
           set -e
           ls -lh ChatGPT.nro
-          NOTES="Première version de nxChatGPT, une application ChatGPT native pour Nintendo Switch."
+          NOTES="ChatGPT $TAG — ouvre le site de chat ChatGPT (chatgpt.com) dans le navigateur intégré de la Nintendo Switch. Aucune clé API n'est requise."
           if gh release view "$TAG" --repo "${{ github.repository }}" >/dev/null 2>&1; then
             gh release upload "$TAG" ChatGPT.nro --clobber --repo "${{ github.repository }}"
             gh release edit "$TAG" --title "ChatGPT $TAG" --notes "$NOTES" --repo "${{ github.repository }}"

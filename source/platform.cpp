@@ -219,7 +219,7 @@ bool HttpRequest::start(const std::string& url, const std::vector<std::string>& 
     curl_easy_setopt(easy, CURLOPT_TIMEOUT, 240L);
     curl_easy_setopt(easy, CURLOPT_FOLLOWLOCATION, 1L);
     curl_easy_setopt(easy, CURLOPT_MAXREDIRS, 3L);
-    curl_easy_setopt(easy, CURLOPT_USERAGENT, "nxChatGPT/1.0.0");
+    curl_easy_setopt(easy, CURLOPT_USERAGENT, "nxChatGPT/1.0.1");
     curl_easy_setopt(easy, CURLOPT_SSL_VERIFYPEER, 1L);
     curl_easy_setopt(easy, CURLOPT_SSL_VERIFYHOST, 2L);
     if (!g_caPath.empty()) {
@@ -297,6 +297,35 @@ void HttpRequest::cancel() {
     easy_ = nullptr;
     finished_ = true;
     ok_ = false;
+}
+
+// ============================================================= web applet ==
+
+bool openWebPage(const std::string& url, std::string* err) {
+    WebCommonConfig config;
+    WebCommonReply reply;
+    Result rc = webPageCreate(&config, url.c_str());
+    if (R_FAILED(rc)) {
+        if (err) *err = "Impossible de préparer le navigateur intégré (webPageCreate).";
+        return false;
+    }
+    // Autorise toutes les URL http/https : le site et ses pages de connexion.
+    rc = webConfigSetWhitelist(&config, "^https?://.*");
+    if (R_FAILED(rc)) {
+        if (err) *err = "Impossible de configurer la liste des sites autorisés (webConfigSetWhitelist).";
+        return false;
+    }
+    rc = webConfigShow(&config, &reply);
+    if (R_FAILED(rc)) {
+        if (err) *err = "Le navigateur intégré n'a pas pu s'ouvrir (webConfigShow).";
+        return false;
+    }
+    WebExitReason reason = WebExitReason_UnknownE;
+    if (R_SUCCEEDED(webReplyGetExitReason(&reply, &reason)) && reason == WebExitReason_ErrorDialog) {
+        if (err) *err = "Le site n'a pas pu se charger. Vérifie la connexion Internet et la date de la console.";
+        return false;
+    }
+    return true;
 }
 
 // ================================================================ keyboard ==

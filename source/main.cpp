@@ -21,7 +21,7 @@ int main(int argc, char* argv[]) {
         return 1;
     }
 
-    SDL_Log("nxChatGPT 1.0.0 started");
+    SDL_Log("nxChatGPT 1.0.1 started");
 
     Uint64 last = SDL_GetPerformanceCounter();
     const double freq = static_cast<double>(SDL_GetPerformanceFrequency());

@@ -53,6 +53,12 @@ private:
     char* errorBuffer_ = nullptr;  // CURL_ERROR_SIZE buffer
 };
 
+// ------------------------------------------------------------ web applet --
+// Opens url in the Nintendo Switch system web browser applet (WebApplet).
+// Blocks while the browser is open. Returns true when the applet closed
+// normally; returns false and a readable message in err otherwise.
+bool openWebPage(const std::string& url, std::string* err);
+
 // ------------------------------------------------------------ keyboard ----
 // Opens the official Switch software keyboard. Returns true and sets out when
 // the user confirms; returns false on cancel or error.

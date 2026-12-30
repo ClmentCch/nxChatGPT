@@ -45,7 +45,7 @@ INCLUDES	:=	include
 ROMFS	:=	romfs
 APP_TITLE	:=	ChatGPT
 APP_AUTHOR	:=	ClmentCch
-APP_VERSION	:=	1.0.0
+APP_VERSION	:=	1.0.1
 ICON		:=	assets/icon.jpg
 
 #---------------------------------------------------------------------------------
