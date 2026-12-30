@@ -1,0 +1,78 @@
+name: Build and Release
+
+on:
+  push:
+    branches: [main]
+    tags: ["[0-9]*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  unit-tests:
+    name: Host unit tests (core)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Build and run core tests
+        run: |
+          g++ -std=c++17 -Wall -Wextra -I source tests/test_core.cpp source/core/json.cpp source/core/core.cpp -o test_core
+          ./test_core
+
+  build:
+    name: Build ChatGPT.nro (devkitPro)
+    runs-on: ubuntu-latest
+    container:
+      image: devkitpro/devkita64:latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Show toolchain versions
+        run: |
+          aarch64-none-elf-gcc --version | head -1
+          make --version | head -1
+      - name: Build
+        run: make -j"$(nproc)"
+      - name: Verify NRO
+        run: |
+          set -e
+          test -f ChatGPT.nro
+          # An NRO starts with 16 unused bytes, then the "NRO0" magic.
+          magic="$(dd if=ChatGPT.nro bs=1 skip=16 count=4 2>/dev/null)"
+          echo "magic=$magic"
+          test "$magic" = "NRO0"
+          ls -lh ChatGPT.nro
+          sha256sum ChatGPT.nro
+      - name: Upload NRO artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ChatGPT-nro
+          path: ChatGPT.nro
+          if-no-files-found: error
+
+  release:
+    name: Publish GitHub release
+    if: startsWith(github.ref, 'refs/tags/')
+    needs: [unit-tests, build]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download NRO artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: ChatGPT-nro
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -e
+          ls -lh ChatGPT.nro
+          gh release create "$TAG" ChatGPT.nro \
+            --repo "${{ github.repository }}" \
+            --title "ChatGPT $TAG" \
+            --notes "Première version de nxChatGPT, une application ChatGPT native pour Nintendo Switch."

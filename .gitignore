@@ -1,0 +1,17 @@
+build/
+*.elf
+*.nro
+*.nsp
+*.nacp
+*.npdm
+*.nso
+*.pfs0
+*.lst
+*.map
+*.o
+*.d
+tests/test_core
+tests/*.exe
+dist/
+hacbrewpack_*/
+.nsp-work/
